@@ -14,3 +14,7 @@
 # Build logs
 **/build-error.txt
 *.log
+
+.env
+
+.env

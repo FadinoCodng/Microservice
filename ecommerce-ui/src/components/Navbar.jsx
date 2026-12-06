@@ -1,30 +1,48 @@
 // src/components/Navbar.jsx
-// Menu navigasi dan pemilih user. Belum ada login, jadi user dipilih manual.
+// Bar promo, menu navigasi, nama user yang sedang login, dan tombol keluar.
 
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
 
-const USERS = [1, 2, 3, 4, 5]
+export default function Navbar() {
+  const { user, logout } = useAuth()
 
-export default function Navbar({ userId, onUserChange }) {
   return (
-    <header className="navbar">
-      <nav>
-        <strong>Toko Online</strong>
-        <NavLink to="/" end>
-          Produk
-        </NavLink>
-        <NavLink to="/cart">Keranjang</NavLink>
-      </nav>
-      <label className="user">
-        User ID
-        <select value={userId} onChange={(e) => onUserChange(Number(e.target.value))}>
-          {USERS.map((id) => (
-            <option key={id} value={id}>
-              User {id}
-            </option>
-          ))}
-        </select>
-      </label>
+    <header className="site-header">
+      <div className="topbar">Gratis ongkir untuk pembelian pertama &middot; Garansi retur 7 hari</div>
+
+      <div className="navbar">
+        <div className="navbar-inner">
+          <Link to="/" className="brand">
+            <span className="brand-mark">T</span>
+            <span className="brand-name">Toko Online</span>
+          </Link>
+
+          <nav className="nav-links">
+            <NavLink to="/" end>
+              Produk
+            </NavLink>
+            <NavLink to="/cart">Keranjang</NavLink>
+          </nav>
+
+          {user ? (
+            <div className="user">
+              <span className="avatar">{user.name.charAt(0).toUpperCase()}</span>
+              <span className="user-name">
+                {user.name}
+                {user.role === 'admin' && <em className="badge">admin</em>}
+              </span>
+              <button type="button" className="btn-ghost" onClick={logout}>
+                Keluar
+              </button>
+            </div>
+          ) : (
+            <NavLink to="/login" className="btn-login">
+              Masuk
+            </NavLink>
+          )}
+        </div>
+      </div>
     </header>
   )
 }
