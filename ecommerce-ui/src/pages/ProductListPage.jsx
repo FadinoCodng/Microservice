@@ -22,7 +22,7 @@ export default function ProductListPage() {
   const products = useMemo(() => {
     if (!data) return []
     const q = query.trim().toLowerCase()
-    const filtered = data.filter(
+    const filtered = data.products.filter(
       (p) => !q || `${p.name} ${p.description ?? ''}`.toLowerCase().includes(q),
     )
     const sorted = [...filtered]
@@ -81,6 +81,11 @@ export default function ProductListPage() {
       </div>
 
       <AsyncView loading={loading} error={error} onRetry={reload}>
+        {data?.meta?.stale && (
+          <p className="alert alert-info">
+            Daftar produk ditampilkan dari data terakhir yang tersimpan. Stok dan harga mungkin belum yang terbaru.
+          </p>
+        )}
         {data && products.length === 0 && (
           <div className="empty">
             <p>Tidak ada produk yang cocok dengan “{query}”.</p>
